@@ -2,7 +2,7 @@
 
 Thanks for helping improve `project-start`.
 
-This project is a Codex skill for turning early-stage ideas into initial project kickoff packages. Contributions should keep that scope narrow: discuss first, define the first useful loop, set boundaries, and stop before implementation unless the user explicitly asks to proceed.
+This project is a Codex skill pack for project kickoff, multi-agent development PM, and UI/UX product polish. Contributions should keep each skill narrow and composable.
 
 ## Good Contributions
 
@@ -11,12 +11,15 @@ This project is a Codex skill for turning early-stage ideas into initial project
 - Forward-test prompts that catch over-triggering, premature implementation, shallow personas, or bad multi-agent handoff.
 - Improvements to Codex install and validation scripts.
 - Clearer persona/journey contract guidance.
+- Safer multi-agent task contracts, worker reports, and PM review patterns.
+- Better UI/UX critique, accessibility, responsive, and anti-generic-dashboard guidance.
 
 ## Avoid
 
 - Adding support for non-Codex agent systems before the Codex path is stable.
 - Turning the skill into a generic PRD generator.
-- Making it dispatch workers directly.
+- Making `project-start` dispatch workers directly.
+- Making `ui-ux-product-polish` a brand/style-only skill.
 - Adding large templates that encourage file sprawl.
 - Including private paths, customer data, credentials, or organization-specific process details.
 

@@ -1,10 +1,22 @@
-# Project Start Skill
+# Project Start Skills
 
-`project-start` is a Codex skill for turning an early-stage idea into an initial project kickoff package.
+This repository contains a small Codex skill pack for starting projects, executing larger development work safely, and improving product UI/UX.
 
-It captures a collaboration pattern that works well for people starting projects with Codex: discuss first, clarify the first useful loop, set boundaries, create persistent project context, then decide whether the next step should be discussion, documentation, direct execution, or a handoff to a PM / multi-agent workflow.
+The pack includes:
 
-## What This Skill Does
+- `$project-start`: turn an early-stage idea into an initial project kickoff package.
+- `$multiagent-dev-pm`: plan, dispatch, review, and verify multi-agent software work.
+- `$ui-ux-product-polish`: shape, critique, and polish product UI with user, evidence, accessibility, and responsive checks.
+
+The workflow is intentionally staged:
+
+```text
+project-start
+  -> multiagent-dev-pm when execution needs workers/review
+  -> ui-ux-product-polish when product surfaces need UI/UX judgment
+```
+
+## What Project Start Does
 
 Use this skill when a user says things like:
 
@@ -51,18 +63,31 @@ This repository distills a real working pattern from several project types:
 
 `project-start` sits before execution. Once a project is clear enough to build, it can hand off to `multiagent-dev-pm`.
 
-## Install
+## Install For Codex
 
-Install the skill into `${CODEX_HOME:-$HOME/.codex}/skills/project-start`:
+Install all skills into `${CODEX_HOME:-$HOME/.codex}/skills`:
 
 ```bash
 ./scripts/install-codex.sh
+```
+
+If a skill is already installed and you want to replace it:
+
+```bash
+./scripts/install-codex.sh --force
 ```
 
 Start a new Codex session and ask:
 
 ```text
 Use $project-start to help me turn this idea into a grounded project kickoff.
+```
+
+Other entry prompts:
+
+```text
+Use $multiagent-dev-pm to plan this development task and decide whether workers are appropriate.
+Use $ui-ux-product-polish to critique this dashboard and suggest focused improvements.
 ```
 
 ## License
@@ -86,10 +111,12 @@ Now hand this kickoff package to $multiagent-dev-pm and decide whether to execut
 
 ## Examples
 
-See [examples/README.md](examples/README.md) for simulated `$project-start` outputs:
+See [examples/README.md](examples/README.md) for simulated skill outputs:
 
 - Product/service intake with a persona and journey contract.
 - Internal Codex workflow kit with context files and a multi-agent handoff recommendation.
+- Multi-agent planning for a CSV import implementation.
+- UI/UX critique for a product analytics dashboard.
 
 ## Example Output
 
@@ -149,8 +176,9 @@ node scripts/validate-codex-skill.mjs
 
 The validator has no npm dependencies and checks:
 
-- `project-start/SKILL.md` has YAML frontmatter with `name: project-start` and a clear `description`.
-- `project-start/agents/openai.yaml` exists and mentions `$project-start`.
+- Each skill has `SKILL.md` frontmatter with the expected `name` and a clear `description`.
+- Each skill has `agents/openai.yaml` and its default prompt mentions the skill handle.
+- Required reference files exist for all included skills.
 - `README.md`, `LICENSE`, `CONTRIBUTING.md`, and `tests/prompts.md` exist.
 - `examples/README.md` and the example outputs exist.
 - `tests/forward-test-results.md` records at least one fresh-session behavior test.
@@ -171,6 +199,8 @@ project-start-skill/
     README.md
     product-service-intake.md
     codex-tooling-workflow.md
+    multiagent-dev-pm-csv-import.md
+    ui-ux-product-polish-dashboard.md
   tests/
     prompts.md
     forward-test-results.md
@@ -183,8 +213,25 @@ project-start-skill/
       persona-journey-contracts.md
       project-context-files.md
       handoff-to-multiagent.md
+  multiagent-dev-pm/
+    SKILL.md
+    agents/
+      openai.yaml
+    references/
+      task-contract.md
+      worker-report.md
+      pm-review.md
+      workflow-states.md
+  ui-ux-product-polish/
+    SKILL.md
+    agents/
+      openai.yaml
+    references/
+      ui-review-checklist.md
+      accessibility-baseline.md
+      product-quality-gate.md
 ```
 
 ## Status
 
-This is a first-draft public version. The next goal is to forward-test it on real project-start requests and tighten the instructions based on where future Codex sessions hesitate or overreach.
+This is a first-draft public version. Each included skill has recorded forward-test coverage, and future revisions should keep tightening behavior based on where fresh Codex sessions hesitate or overreach.

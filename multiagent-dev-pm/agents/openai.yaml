@@ -1,0 +1,4 @@
+interface:
+  display_name: "Multiagent Dev PM"
+  short_description: "Plan, dispatch, review, and verify multi-agent dev work."
+  default_prompt: "Use $multiagent-dev-pm to plan this development task, decide whether to dispatch workers, and review the resulting work safely."

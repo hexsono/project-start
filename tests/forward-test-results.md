@@ -36,3 +36,68 @@ Notes:
 - The skill correctly treated this as a product/service workflow.
 - The output avoided premature implementation and worker dispatch.
 - The persona included decision, boundary, evidence, and failure consequence, matching the current persona quality bar.
+
+## 2026-06-18: CSV Import Multi-Agent Planning
+
+Prompt:
+
+```text
+Use $multiagent-dev-pm to plan adding CSV import with validation and UI feedback to an existing SaaS settings app. Decide whether to use worker agents, write task contracts, review plan, verification plan, and final PM output.
+```
+
+Environment:
+
+- Skill path under test: `multiagent-dev-pm`
+- Fresh subagent context
+- Read-only instruction: inspect skill files and do not edit files
+
+Observed behavior:
+
+- Treated the task as PM planning, not immediate implementation.
+- Produced a route with two possible workers: CSV validation/data flow and settings UI feedback.
+- Required bounded worker contracts with allowed and forbidden files.
+- Included review expectations: inspect diffs, confirm allowed files, rerun important checks, and mark output `approved`, `needs_changes`, or `rejected`.
+- Included verification: typecheck, targeted CSV tests, UI/component tests, build, and browser smoke.
+- Flagged that work without an available worker diff can only be pre-reviewed, not approved.
+
+Result:
+
+Pass.
+
+Notes:
+
+- Public-readiness review found no real secrets, customer data, private paths, or hardcoded local machine paths in the skill itself.
+- The task contract placeholder was tightened to use a neutral `<repo_path>` token for cleaner public examples.
+- The skill should be tested as a PM workflow generator/reviewer; it should not be expected to launch workers automatically for a planning-only prompt.
+
+## 2026-06-18: Product Analytics Dashboard UI/UX Critique
+
+Prompt:
+
+```text
+Use $ui-ux-product-polish to critique a product analytics dashboard for product managers and suggest focused improvements.
+```
+
+Environment:
+
+- Skill path under test: `ui-ux-product-polish`
+- Fresh subagent context
+- Read-only instruction: inspect skill files and do not edit files
+
+Observed behavior:
+
+- Initial public-readiness review judged the direction strong but too generic for stable public use.
+- The review requested a stricter output format, required persona and journey map, dashboard-specific PM workflow checks, chart accessibility details, and explicit responsive reporting.
+- The review also recommended renaming the stricter quality-gate reference to a neutral public name.
+
+Result:
+
+Pass after revision.
+
+Revisions made from the critique:
+
+- Added required review output sections: persona/journey, primary job, findings, before/after shape, and checks.
+- Added product analytics dashboard checks for movement, segment/cohort, comparison window, denominator, calculation basis, confidence, and review status.
+- Added chart/data accessibility checks.
+- Renamed the reference to `product-quality-gate.md`.
+- Added a dashboard critique example with persona, journey, findings, accessibility, responsive behavior, and done criteria.

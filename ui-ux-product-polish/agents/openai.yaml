@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Product Polish"
+  short_description: "Shape, critique, and polish product UI with evidence."
+  default_prompt: "Use $ui-ux-product-polish to review this product UI, clarify the user journey, and suggest focused improvements."
