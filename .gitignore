@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Editor / local workspace
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs and temp files
+*.log
+tmp/
+temp/
+.tmp/
+
+# Node dependencies, if local tooling is added later
+node_modules/
+
+# Codex / local agent state
+.codex/
+.agents/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example

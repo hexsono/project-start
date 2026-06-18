@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Start"
+  short_description: "Turn a fuzzy idea into a grounded project kickoff."
+  default_prompt: "Use $project-start to turn this idea into a clear kickoff with users, first loop, scope, validation, context files, and execution mode."
